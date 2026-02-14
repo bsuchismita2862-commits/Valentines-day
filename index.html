@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Dancing Script',cursive;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+/* Floating Hearts */
+.heart{
+position:absolute;
+width:20px;
+height:20px;
+background:red;
+transform:rotate(45deg);
+animation:float 6s infinite;
+}
+.heart:before,.heart:after{
+content:"";
+position:absolute;
+width:20px;height:20px;
+background:red;border-radius:50%;
+}
+.heart:before{top:-10px;}
+.heart:after{left:-10px;}
+
+@keyframes float{
+0%{transform:translateY(100vh) rotate(45deg);opacity:1;}
+100%{transform:translateY(-10vh) rotate(45deg);opacity:0;}
+}
+
+.page{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+animation:fade 0.8s;
+}
+
+@keyframes fade{
+from{opacity:0;} to{opacity:1;}
+}
+
+.active{display:flex;}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4f81;
+font-size:18px;
+cursor:pointer;
+margin-top:20px;
+}
+
+.typing{
+max-width:90%;
+font-size:24px;
+min-height:70px;
+}
+
+img{
+max-width:80%;
+border-radius:20px;
+box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+/* Sticky Note */
+.sticky{
+background:#fff9a6;
+color:#333;
+padding:20px;
+width:260px;
+border-radius:10px;
+box-shadow:5px 5px 15px rgba(0,0,0,0.4);
+font-size:20px;
+}
+
+/* Love Agreement */
+.agreement-bg{
+background:url('https://i.imgur.com/1XbQZ7R.png');
+background-size:cover;
+}
+
+.paper{
+background:#f5f0e6;
+width:90%;
+max-width:650px;
+padding:40px;
+border-radius:20px;
+box-shadow:0 0 30px rgba(0,0,0,0.3);
+color:#333;
+font-family:'Poppins',sans-serif;
+}
+
+.paper h1{
+font-family:'Great Vibes',cursive;
+color:#d62828;
+font-size:45px;
+margin-bottom:10px;
+}
+
+.paper h2{
+font-family:'Great Vibes',cursive;
+font-size:30px;
+margin-bottom:20px;
+}
+
+.paper p{
+font-size:15px;
+line-height:1.6;
+margin-bottom:15px;
+}
+
+.highlight-blue{color:#4a90e2;font-weight:bold;}
+.highlight-pink{color:#ff69b4;font-weight:bold;}
+
+.girlfriend{
+color:#ff69b4;
+font-family:'Great Vibes',cursive;
+font-size:28px;
+}
+
+.boyfriend{
+color:#4a90e2;
+font-family:'Great Vibes',cursive;
+font-size:28px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 1 Intro -->
+<div class="page active">
+<div class="typing" id="t1"></div>
+<button onclick="playIntro()">Play Music 🎵</button>
+<button onclick="next()">Next</button>
+<audio id="intro" src="intro.mp3"></audio>
+</div>
+
+<!-- 2 -->
+<div class="page">
+<div class="typing" id="t2"></div>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- 3 Days -->
+<div class="page">
+<h2>We've been together for</h2>
+<h1 id="days"></h1>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- 4 -->
+<div class="page">
+<div class="typing" id="t4"></div>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- 5 -->
+<div class="page">
+<div class="typing" id="t5"></div>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- 6 -->
+<div class="page">
+<div class="typing" id="t6"></div>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- Photos -->
+<div class="page">
+<img src="pic1.jpg">
+<button onclick="next()">Next</button>
+</div>
+
+<div class="page">
+<img src="pic2.jpg">
+<button onclick="next()">Next</button>
+</div>
+
+<div class="page">
+<img src="pic3.jpg">
+<button onclick="next()">Next</button>
+</div>
+
+<!-- Special Audio -->
+<div class="page">
+<h2>This song reminds me of you 🎵</h2>
+<button onclick="playSpecial()">Play Song</button>
+<button onclick="next()">Next</button>
+<audio id="special" src="special.mp3"></audio>
+</div>
+
+<!-- Sticky -->
+<div class="page">
+<div class="sticky">
+You are my today, my tomorrow and my forever ❤️
+</div>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- Before Agreement -->
+<div class="page">
+<div class="typing" id="tFinal"></div>
+<button onclick="next()">Click Here</button>
+</div>
+
+<!-- Love Agreement -->
+<div class="page agreement-bg">
+<div class="paper">
+<h1>Eternal Love Agreement</h1>
+<h2>Dear Couple</h2>
+
+<p>
+This agreement is hereby entered into between 
+<span class="highlight-blue">Boyfriend</span>, hereinafter referred to as 
+<span class="highlight-blue">The Loving Partner</span>, and 
+<span class="highlight-pink">Girlfriend</span>, hereinafter referred to as 
+<span class="highlight-pink">The Love of Their Life</span>.
+</p>
+
+<p>
+Both parties agree to remain deeply in love forever, with mandatory cuddles, unlimited kisses, and spontaneous romantic gestures at all times. Stealing hoodies is officially permitted, sharing the last bite of food is encouraged, and tickle fights may only be resolved through excessive "I love you".
+</p>
+
+<p>
+Under no circumstances may this contract be broken, and it shall renew automatically for all eternity.
+</p>
+
+<p>
+Failure to comply will result in immediate snuggles, romantic movie nights, and excessive affection until balance is restored.
+</p>
+
+<br>
+SIGNED WITH LOVE,<br><br>
+<span class="girlfriend">Girlfriend</span><br>
+<span class="boyfriend">Boyfriend</span><br><br>
+February 14, 2026
+</div>
+</div>
+
+<script>
+let pages=document.querySelectorAll(".page");
+let current=0;
+
+function next(){
+pages[current].classList.remove("active");
+current++;
+if(current<pages.length){
+pages[current].classList.add("active");
+}
+}
+
+/* Typing Effect */
+function typeText(id,text,speed=35){
+let i=0;
+let el=document.getElementById(id);
+el.innerHTML="";
+function typing(){
+if(i<text.length){
+el.innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,speed);
+}}
+typing();
+}
+
+window.onload=function(){
+typeText("t1","A little surprise for you ❤️");
+typeText("t2","Hi Boyfriend 💖");
+typeText("t4","You came into my life and changed everything beautifully 💕");
+typeText("t5","Your smile is my peace and your voice is my comfort 🥺");
+typeText("t6","No matter what happens, I will always choose you ❤️");
+typeText("tFinal","I have something important to say...");
+}
+
+/* Floating hearts */
+function createHeart(){
+let heart=document.createElement("div");
+heart.classList.add("heart");
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,400);
+
+/* Audio */
+function playIntro(){document.getElementById("intro").play();}
+function playSpecial(){document.getElementById("special").play();}
+
+/* Days Counter */
+let startDate=new Date("2024-02-14"); 
+let today=new Date();
+let diff=today-startDate;
+let days=Math.floor(diff/(1000*60*60*24));
+document.getElementById("days").innerHTML=days+" Days ❤️";
+</script>
+
+</body>
+</html>
